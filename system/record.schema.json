@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "It-me record",
+  "type": "object",
+  "required": [
+    "id",
+    "category",
+    "claim",
+    "evidence_status",
+    "review_status",
+    "privacy"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "category": {
+      "enum": [
+        "profile",
+        "career",
+        "relationships",
+        "experiences",
+        "decisions",
+        "analysis",
+        "timeline",
+        "master-story"
+      ]
+    },
+    "date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "date_precision": {
+      "enum": [
+        "exact",
+        "approximate",
+        "range",
+        "unknown"
+      ]
+    },
+    "claim": {
+      "type": "string"
+    },
+    "evidence_status": {
+      "enum": [
+        "FACT",
+        "USER_CONFIRMED",
+        "ANALYSIS",
+        "CONFLICT",
+        "UNKNOWN",
+        "FICTION"
+      ]
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "counterevidence_refs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "uncertainty": {
+      "type": "string"
+    },
+    "review_status": {
+      "enum": [
+        "DRAFT",
+        "REVIEWED",
+        "APPROVED"
+      ]
+    },
+    "privacy": {
+      "enum": [
+        "PUBLIC_SAFE",
+        "PRIVATE",
+        "RESTRICTED"
+      ]
+    }
+  },
+  "additionalProperties": false
+}
